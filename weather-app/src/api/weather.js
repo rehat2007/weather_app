@@ -1,3 +1,5 @@
+import { getWeatherFromOpenMeteo } from "./openMeteo";
+
 // OpenWeatherMap gives us the weather data for a city.
 // The key is read from .env.local. Names must start with VITE_ to work in the browser.
 const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
@@ -5,10 +7,9 @@ const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
 
 // Get the current weather for one city.
 export async function getWeather(city) {
+  // No API key yet? Open-Meteo is free and needs no signup, so the app still works.
   if (!API_KEY) {
-    throw new Error(
-      "API key is missing. Add VITE_OPENWEATHER_API_KEY to .env.local and restart the dev server.",
-    );
+    return getWeatherFromOpenMeteo(city);
   }
 
   // Build the request URL. "metric" means temperatures come back in Celsius.

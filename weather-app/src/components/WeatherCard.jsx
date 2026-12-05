@@ -2,7 +2,10 @@
 export default function WeatherCard({ data }) {
   const { name, sys, main, weather, wind } = data;
   const condition = weather[0];
-  const iconUrl = `https://openweathermap.org/img/wn/${condition.icon}@2x.png`;
+  // OpenWeatherMap sends an icon file. Open-Meteo does not, so we show an emoji instead.
+  const iconUrl = condition.icon
+    ? `https://openweathermap.org/img/wn/${condition.icon}@2x.png`
+    : "";
 
   return (
     <article className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-xl shadow-black/20 backdrop-blur">
@@ -11,13 +14,19 @@ export default function WeatherCard({ data }) {
           <h2 className="text-2xl font-semibold">{name}</h2>
           <p className="text-sm text-slate-400">{sys?.country}</p>
         </div>
-        <img
-          src={iconUrl}
-          alt={condition.description}
-          width="64"
-          height="64"
-          className="-my-2 h-16 w-16"
-        />
+        {condition.icon ? (
+          <img
+            src={iconUrl}
+            alt={condition.description}
+            width="64"
+            height="64"
+            className="-my-2 h-16 w-16"
+          />
+        ) : (
+          <span className="text-5xl" aria-hidden="true">
+            {condition.emoji}
+          </span>
+        )}
       </div>
 
       <p className="mt-4 text-6xl font-bold tracking-tight">
