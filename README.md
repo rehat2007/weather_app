@@ -92,7 +92,7 @@ show a spinner and an error at the same time.
 
 1. Push the project to GitHub.
 2. Import the repo in Vercel or Netlify.
-3. If this folder is not the repo root, set the **Root Directory** to `weather-app`.
+3. Leave the **Root Directory** at the repository root — the app lives at the top level.
 4. Build command: `npm run build`. Output directory: `dist`.
 5. (Optional) Add `VITE_OPENWEATHER_API_KEY` in the host's environment settings.
 6. Deploy and test with a valid and an invalid city.

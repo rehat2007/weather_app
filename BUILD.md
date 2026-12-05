@@ -60,17 +60,16 @@ cd C:\web_dev\weather_app
 ## 2. Scaffold the React app
 
 ```powershell
-npm create vite@latest weather-app -- --template react
-cd weather-app
+npm create vite@latest . -- --template react
 npm install
 npm run dev
 ```
 
+If Vite says the directory is not empty (because of `.git` and this guide), choose **Ignore files and continue**. Never choose **Remove existing files** — that would delete this guide and `.git`.
+
 Open the printed URL (usually http://localhost:5173). You should see the Vite + React starter page.
 
-> **Building directly in this repo root instead?** Run `npm create vite@latest . -- --template react`. When it says the directory is not empty, choose **Ignore files and continue**. Never choose **Remove existing files** — that would delete this guide and `.git`.
->
-> The rest of this guide assumes you are inside the `weather-app` folder.
+> This repo already uses this layout: the app files live in the repository root, not in a subfolder.
 
 Stop the server with `Ctrl+C` when you are ready to continue.
 
@@ -646,7 +645,7 @@ https://api.openweathermap.org/data/2.5/forecast?q=London&units=metric&appid=KEY
 
 1. Push the project to GitHub (confirm `.env.local` is **not** in the repo).
 2. **Vercel** (or Netlify) → *Add New Project* → import the repo.
-   - If the app lives in `weather-app/`, set **Root Directory** to `weather-app`.
+   - Leave **Root Directory** at the repository root (the app lives at the top level).
    - Framework preset: **Vite**. Build: `npm run build`. Output: `dist`.
 3. Add an environment variable in the host dashboard:
    `VITE_OPENWEATHER_API_KEY` = your key (Production + Preview).
